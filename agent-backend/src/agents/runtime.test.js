@@ -167,6 +167,10 @@ vi.mock('../db/doc-types.js', () => ({
   resolveDocType: vi.fn((_org, slug) => (slug ? { slug, title: slug, description: null, guidance: '', source: 'catalog' } : null)),
   effectiveDocTypes: vi.fn(() => [{ slug: 'manuscript', title: 'Manuscript', description: null, source: 'catalog' }]),
 }));
+vi.mock('../db/data-sources.js', async (importOriginal) => {
+  const actual = await importOriginal();
+  return { ...actual, dataSourcesForDocType: vi.fn(() => []) };
+});
 vi.mock('../db/typst-templates.js', () => ({
   listCatalogTemplates: vi.fn(() => []),
   listOrgTemplates: vi.fn(() => []),
@@ -624,6 +628,37 @@ describe('runAgentTask', () => {
     expect(prompt.indexOf('## Runtime environment')).toBeLessThan(prompt.indexOf('## Document type: Grant'));
     expect(prompt.indexOf('## Document type: Grant')).toBeLessThan(prompt.indexOf('## Organization guardrails'));
     getOrgAgentPrompt.mockReturnValue(null);
+  });
+
+  it('appends the data-source registry for the document type to lookup agents only', async () => {
+    const { dataSourcesForDocType } = await import('../db/data-sources.js');
+    const source = {
+      id: 'nih-reporter', title: 'NIH RePORTER', publisher: 'NIH', url: 'https://reporter.nih.gov/',
+      access: 'public', tool: null, notes: 'Funded NIH projects', doc_types: ['grant'], tags: [],
+    };
+    dataSourcesForDocType.mockReturnValue([source]);
+    const grantProject = { id: 1, org_id: 3, project_type: 'grant' };
+    const grantType = { slug: 'grant', title: 'Grant', description: null, guidance: 'G.', source: 'catalog' };
+    getProject.mockResolvedValueOnce(grantProject).mockResolvedValueOnce(grantProject);
+    resolveDocType.mockReturnValueOnce(grantType).mockReturnValueOnce(grantType);
+    const ok = { type: 'result', subtype: 'success', session_id: 's', usage: { input_tokens: 1, output_tokens: 1 } };
+
+    sdkState.messages = [ok];
+    await collect({ role: 'ra', projectId: 1, input: 'go' }); // RA holds pubmed_search
+    expect(dataSourcesForDocType).toHaveBeenCalledWith('grant');
+    const prompt = sdkQuery.mock.calls.at(-1)[0].options.systemPrompt;
+    expect(prompt).toContain('## Reputable data sources');
+    expect(prompt).toContain('**NIH RePORTER** (NIH) — https://reporter.nih.gov/ — Funded NIH projects');
+    expect(prompt.indexOf('## Document type: Grant')).toBeLessThan(prompt.indexOf('## Reputable data sources'));
+
+    dataSourcesForDocType.mockClear();
+    getAgentWithTools.mockResolvedValueOnce({ ...RA_AGENT, slug: 'writer', tools: ['file_read'] });
+    sdkState.messages = [ok];
+    await collect({ role: 'writer', projectId: 1, input: 'go' });
+    expect(dataSourcesForDocType).not.toHaveBeenCalled();
+    expect(sdkQuery.mock.calls.at(-1)[0].options.systemPrompt).not.toContain('## Reputable data sources');
+
+    dataSourcesForDocType.mockReturnValue([]);
   });
 
   it('routes agent file writes through the storage service', async () => {

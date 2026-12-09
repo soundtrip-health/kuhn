@@ -16,7 +16,7 @@ so a new command or key fails CI until it is documented.
 
 | File | Covers |
 |---|---|
-| `projects.md` | creating projects, the setup wizard, project browser, seeding, project types, deleting |
+| `projects.md` | creating projects, the setup wizard, project browser, seeding, project types, reputable data sources, deleting |
 | `editor.md` | the rich editor, block menu, `\newpage` chips, page-break lines, `page_limits:`, `template:`, front matter, saving, live collaboration |
 | `preview-export.md` | PDF preview and page map, exports (PDF, Word, LaTeX), Marp slide decks and themes, Word reference documents |
 | `citations.md` | `/cite`, the cite picker, the reference store, `.bib` export, PubMed and arXiv search, reference verification |

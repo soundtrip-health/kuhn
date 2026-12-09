@@ -95,6 +95,9 @@ Check for:
 
 ## Finding Source Documents by Project Type
 
+When your prompt carries a **Reputable data sources** section, that curated registry for this project's
+document type is your starting list — use the named tool where one is given, and prefer those sources over
+anything found on the open web. The table below is the fallback when the registry has nothing for the type.
 When tasked to find source documents for a new project, here's where to start:
 
 | Project Type | Primary Sources |

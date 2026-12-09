@@ -1,0 +1,173 @@
+{
+  "catalog_version": 1,
+  "sources": [
+    {
+      "id": "pubmed",
+      "title": "PubMed",
+      "publisher": "US National Library of Medicine (NCBI)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/",
+      "kind": "database",
+      "access": "public",
+      "license": "US government service; abstracts remain the publishers' copyright",
+      "doc_types": ["*"],
+      "tool": "pubmed_search",
+      "tags": ["literature", "biomedical"],
+      "notes": "Peer-reviewed biomedical literature; first stop for any biomedical claim"
+    },
+    {
+      "id": "arxiv",
+      "title": "arXiv",
+      "publisher": "Cornell University",
+      "url": "https://arxiv.org/",
+      "kind": "database",
+      "access": "public",
+      "license": "Per-paper licenses; metadata CC0",
+      "doc_types": ["*"],
+      "tool": "arxiv_search",
+      "tags": ["literature", "preprints"],
+      "notes": "Preprints (not peer reviewed) — say so when citing"
+    },
+    {
+      "id": "crossref",
+      "title": "Crossref metadata search",
+      "publisher": "Crossref",
+      "url": "https://search.crossref.org/",
+      "kind": "database",
+      "access": "public",
+      "license": "Metadata CC0",
+      "doc_types": ["*"],
+      "tool": "verify_references",
+      "tags": ["literature", "doi", "verification"],
+      "notes": "Authoritative DOI metadata for checking a citation exists and is cited correctly"
+    },
+    {
+      "id": "equator-network",
+      "title": "EQUATOR Network reporting guidelines",
+      "publisher": "EQUATOR Network",
+      "url": "https://www.equator-network.org/",
+      "kind": "guidance-portal",
+      "access": "public",
+      "license": "Free to read; individual guidelines carry their own licenses",
+      "doc_types": ["manuscript", "rct-protocol", "rwe-protocol"],
+      "tags": ["reporting", "checklists"],
+      "notes": "CONSORT, SPIRIT, STROBE, PRISMA, ARRIVE and the rest — the checklist the journal will hold you to"
+    },
+    {
+      "id": "clinicaltrials-gov",
+      "title": "ClinicalTrials.gov",
+      "publisher": "US National Library of Medicine",
+      "url": "https://clinicaltrials.gov/",
+      "kind": "database",
+      "access": "public",
+      "license": "US government work",
+      "doc_types": ["rct-protocol", "rwe-protocol", "grant", "manuscript"],
+      "tags": ["trials", "registry"],
+      "notes": "Registered trials: comparators, endpoints, sample sizes and status of related studies"
+    },
+    {
+      "id": "fda-guidance",
+      "title": "FDA guidance documents",
+      "publisher": "US Food and Drug Administration",
+      "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents",
+      "kind": "guidance-portal",
+      "access": "public",
+      "license": "US government work (public domain)",
+      "doc_types": ["rct-protocol", "rwe-protocol", "sop"],
+      "tags": ["regulatory", "us"],
+      "notes": "Current FDA thinking; check the issue date and draft/final status"
+    },
+    {
+      "id": "ich-guidelines",
+      "title": "ICH guidelines (E6 GCP, E8, E9, M4 …)",
+      "publisher": "International Council for Harmonisation",
+      "url": "https://www.ich.org/page/ich-guidelines",
+      "kind": "guidance-portal",
+      "access": "public",
+      "license": "Free to read; ICH copyright",
+      "doc_types": ["rct-protocol", "rwe-protocol", "sop"],
+      "tags": ["regulatory", "international", "gcp"],
+      "notes": "Harmonised clinical-trial and submission standards; cite the step and revision"
+    },
+    {
+      "id": "ema-scientific-guidelines",
+      "title": "EMA scientific guidelines",
+      "publisher": "European Medicines Agency",
+      "url": "https://www.ema.europa.eu/en/human-regulatory-overview/research-development/scientific-guidelines",
+      "kind": "guidance-portal",
+      "access": "public",
+      "license": "EMA reuse policy (reproduction authorised with acknowledgement)",
+      "doc_types": ["rct-protocol", "rwe-protocol"],
+      "tags": ["regulatory", "eu"]
+    },
+    {
+      "id": "ecfr-title-21",
+      "title": "eCFR Title 21 (Food and Drugs) — Parts 11, 50, 56, 312, 812",
+      "publisher": "US Office of the Federal Register",
+      "url": "https://www.ecfr.gov/current/title-21",
+      "kind": "statute-regulation",
+      "access": "public",
+      "license": "US government work (public domain)",
+      "doc_types": ["rct-protocol", "sop"],
+      "tags": ["regulatory", "us", "regulation"],
+      "notes": "Binding regulation text: informed consent, IRBs, INDs, IDEs, electronic records"
+    },
+    {
+      "id": "encepp-methods-guide",
+      "title": "ENCePP Guide on Methodological Standards in Pharmacoepidemiology",
+      "publisher": "European Network of Centres for Pharmacoepidemiology and Pharmacovigilance",
+      "url": "https://encepp.europa.eu/encepp-toolkit/methodological-guide_en",
+      "kind": "guidance-portal",
+      "access": "public",
+      "license": "Free to read; EMA reuse policy",
+      "doc_types": ["rwe-protocol"],
+      "tags": ["rwe", "pharmacoepidemiology", "methods"]
+    },
+    {
+      "id": "nih-reporter",
+      "title": "NIH RePORTER",
+      "publisher": "US National Institutes of Health",
+      "url": "https://reporter.nih.gov/",
+      "kind": "database",
+      "access": "public",
+      "license": "US government work",
+      "doc_types": ["grant"],
+      "tags": ["funding", "awards", "nih"],
+      "notes": "Funded NIH projects and abstracts: prior work, competitors, what a study section has funded"
+    },
+    {
+      "id": "nih-how-to-apply",
+      "title": "NIH How to Apply — Application Guide (SF424 R&R)",
+      "publisher": "US National Institutes of Health",
+      "url": "https://grants.nih.gov/grants-process/write-application/how-to-apply-application-guide",
+      "kind": "guidance-portal",
+      "access": "public",
+      "license": "US government work (public domain)",
+      "doc_types": ["grant"],
+      "tags": ["funding", "nih", "instructions"],
+      "notes": "Page limits, required sections and formatting; the NOFO overrides it where they differ"
+    },
+    {
+      "id": "nsf-pappg",
+      "title": "NSF Proposal & Award Policies & Procedures Guide (PAPPG)",
+      "publisher": "US National Science Foundation",
+      "url": "https://www.nsf.gov/policies/pappg",
+      "kind": "guidance-portal",
+      "access": "public",
+      "license": "US government work (public domain)",
+      "doc_types": ["grant"],
+      "tags": ["funding", "nsf", "instructions"]
+    },
+    {
+      "id": "grants-gov",
+      "title": "Grants.gov — federal funding opportunities",
+      "publisher": "US Department of Health and Human Services",
+      "url": "https://www.grants.gov/",
+      "kind": "database",
+      "access": "public",
+      "license": "US government work",
+      "doc_types": ["grant"],
+      "tags": ["funding", "opportunities"],
+      "notes": "The authoritative notice of funding opportunity (NOFO) for most federal grants"
+    }
+  ]
+}

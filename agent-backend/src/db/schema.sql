@@ -907,6 +907,29 @@ CREATE TABLE IF NOT EXISTS catalog_doc_types (
   available        INTEGER NOT NULL DEFAULT 1
 );
 
+-- ============================================================
+-- Curated data-source registry: reputable databases, APIs, guidance portals
+-- and statutes/regulations, tagged by document type. Seeded from
+-- data-sources/catalog.json (db/data-sources.js); dropped entries go
+-- available = 0. Rendered into the system prompt of agents that look things
+-- up, for projects of a matching type. Prompt guidance, not an allowlist.
+-- ============================================================
+CREATE TABLE IF NOT EXISTS catalog_data_sources (
+  id          TEXT PRIMARY KEY,
+  title       TEXT NOT NULL,
+  publisher   TEXT NOT NULL,
+  url         TEXT NOT NULL,
+  kind        TEXT NOT NULL,              -- database | api | guidance-portal | statute-regulation
+  access      TEXT NOT NULL,              -- public | key-required | registration-required
+  license     TEXT NOT NULL,
+  doc_types   TEXT NOT NULL DEFAULT '[]', -- JSON array of doc-type slugs, or ["*"]
+  tool        TEXT,                       -- Kuhn tool that queries it, if any
+  tags        TEXT NOT NULL DEFAULT '[]', -- JSON array of strings
+  notes       TEXT,
+  sort_order  INTEGER NOT NULL DEFAULT 0,
+  available   INTEGER NOT NULL DEFAULT 1
+);
+
 CREATE TABLE IF NOT EXISTS org_doc_types (
   id               INTEGER PRIMARY KEY AUTOINCREMENT,
   org_id           INTEGER NOT NULL REFERENCES organizations(id) ON DELETE RESTRICT,
