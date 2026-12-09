@@ -19,7 +19,7 @@ so a new command or key fails CI until it is documented.
 | `projects.md` | creating projects, the setup wizard, project browser, seeding, project types, reputable data sources, deleting |
 | `editor.md` | the rich editor, block menu, `\newpage` chips, page-break lines, `page_limits:`, `template:`, front matter, saving, live collaboration |
 | `preview-export.md` | PDF preview and page map, exports (PDF, Word, LaTeX), Marp slide decks and themes, Word reference documents |
-| `citations.md` | `/cite`, the cite picker, the reference store, `.bib` export, PubMed and arXiv search, reference verification |
+| `citations.md` | `/cite`, the cite picker, the reference store, `.bib` export, PubMed and arXiv search, patent and prior-award (SBIR/STTR) search, reference verification |
 | `comments.md` | margin comments: filing, threads, replying, resolving, agent comments, orphaned anchors |
 | `agents-and-chat.md` | the agents and what each does, the agent selector, models and pins, Stop, questions, hand-off / fresh start, budget pause, reconnecting, slash commands |
 | `files.md` | the file manager, project folders, uploads, moving and renaming, the active document |

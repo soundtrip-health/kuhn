@@ -132,7 +132,72 @@
       "license": "US government work",
       "doc_types": ["grant"],
       "tags": ["funding", "awards", "nih"],
-      "notes": "Funded NIH projects and abstracts: prior work, competitors, what a study section has funded"
+      "notes": "Funded NIH projects and abstracts (SBIR/STTR via funding_search): prior work, competitors, what a study section has funded",
+      "tool": "funding_search"
+    },
+    {
+      "id": "nsf-award-search",
+      "title": "NSF Award Search",
+      "publisher": "US National Science Foundation",
+      "url": "https://www.nsf.gov/awardsearch/",
+      "kind": "database",
+      "access": "public",
+      "license": "US government work",
+      "doc_types": ["grant"],
+      "tool": "funding_search",
+      "tags": ["funding", "awards", "nsf", "sbir"],
+      "notes": "NSF awards incl. SBIR/STTR (America's Seed Fund) with abstracts"
+    },
+    {
+      "id": "sbir-gov-awards",
+      "title": "SBIR.gov award database",
+      "publisher": "US Small Business Administration",
+      "url": "https://www.sbir.gov/awards",
+      "kind": "database",
+      "access": "public",
+      "license": "US government work",
+      "doc_types": ["grant"],
+      "tool": "funding_search",
+      "tags": ["funding", "awards", "sbir", "sttr"],
+      "notes": "The only cross-agency (DoD, DOE, NASA, USDA …) SBIR/STTR award source; its API has been down for maintenance since 2025 — funding_search uses it when it answers"
+    },
+    {
+      "id": "epo-ops",
+      "title": "EPO Open Patent Services (OPS)",
+      "publisher": "European Patent Office",
+      "url": "https://www.epo.org/en/searching-for-patents/data/web-services/ops",
+      "kind": "api",
+      "access": "registration-required",
+      "license": "EPO OPS terms of use (fair-use limits)",
+      "doc_types": ["grant"],
+      "tool": "patent_search",
+      "tags": ["patents", "prior-art"],
+      "notes": "Worldwide bibliographic data and abstracts (US included); patent_search's preferred backend — org secret epo-ops-credentials"
+    },
+    {
+      "id": "uspto-odp",
+      "title": "USPTO Open Data Portal — Patent File Wrapper",
+      "publisher": "US Patent and Trademark Office",
+      "url": "https://data.uspto.gov/apis/patent-file-wrapper/search",
+      "kind": "api",
+      "access": "key-required",
+      "license": "US government work (public domain)",
+      "doc_types": ["grant"],
+      "tool": "patent_search",
+      "tags": ["patents", "prior-art", "status"],
+      "notes": "Authoritative US application status, dates, parties and CPC (no abstract search) — org secret uspto-odp-api-key"
+    },
+    {
+      "id": "uspto-patent-public-search",
+      "title": "USPTO Patent Public Search",
+      "publisher": "US Patent and Trademark Office",
+      "url": "https://ppubs.uspto.gov/pubwebapp/",
+      "kind": "database",
+      "access": "public",
+      "license": "US government work (public domain)",
+      "doc_types": ["grant"],
+      "tags": ["patents", "prior-art", "full-text"],
+      "notes": "Full-text US patent search for humans (no API): point the user here for claim-level searching"
     },
     {
       "id": "nih-how-to-apply",

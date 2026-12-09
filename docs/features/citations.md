@@ -69,6 +69,16 @@ Keys may contain letters, digits and `_ : . + -`. A bracket with no `@key` in it
 
 **Gotchas.** The Research Assistant runs on a small model by default, which suits high-volume searching; ask the Advisor or PM for judgement about *which* sources belong. Preprints are flagged as needing a check for a peer-reviewed version. A tool reply of "Already in draft/references.bib as …" is success — the existing key is reused.
 
+## Patent and prior-award searches
+
+**What it does.** Two search tools give the Research Assistant, Advisor and (for patents) Reviewer primary data instead of web summaries. `patent_search` finds published patents and patent applications by title/abstract keywords, CPC class, applicant and date, returning number, title, abstract, applicants, inventors, publication date, CPC classes and a link. `funding_search` finds prior SBIR/STTR awards from NIH RePORTER and NSF Award Search (and SBIR.gov when its API is up), returning title, firm, agency, program, phase, year, amount, PI, abstract and link.
+
+**How to use it.** Ask in chat: "Search for prior art on wearable cochlear cooling since 2015" or "What SBIR awards has NIH made for tinnitus devices in the last five years?". A patent can be added to the bibliography as a manual entry (`entry_type: patent`, assignee as organization, the patent number in the title, the link as URL).
+
+**Prerequisites.** `funding_search` needs nothing. `patent_search` needs an organization secret (Org admin, "Secrets"): `epo-ops-credentials` (preferred; a free EPO Open Patent Services registration, value `consumer_key:consumer_secret`) or `uspto-odp-api-key` (USPTO Open Data Portal; requires an ID.me-verified USPTO.gov account). Without either, the tool explains how to search USPTO Patent Public Search by hand.
+
+**Gotchas.** Search terms leave Kuhn, so agents search with generic technical words, never the unpublished invention text. With only the USPTO key, search is title-only over US filings (no abstracts, no CPC filter). As of December 2026 the SBIR.gov API is down for maintenance, so DoD, DOE, NASA, USDA and other agencies' awards are not covered and the tool says so. Patent results are leads for a registered patent practitioner, not a patentability or freedom-to-operate opinion.
+
 ## Verifying references
 
 **What it does.** `verify_references` re-fetches each stored entry from its registry — PubMed by PMID, Crossref by DOI, arXiv by id — and compares every field (authors, title, year, DOI, volume, issue, pages, venue). Each entry comes back `verified`, `mismatch` (with the registry's value for each differing field), `not_found`, or `unverifiable` (no identifier; needs a human check).

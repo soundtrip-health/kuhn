@@ -74,6 +74,14 @@ export const TOOLS = [
     parameterSchema: { type: 'object', properties: { cite_keys: { type: 'array', items: { type: 'string' }, description: 'Cite keys to check (default: all)' } } },
   },
   {
+    slug: 'patent_search', name: 'Patent Search', description: 'Prior-art search over published patents and applications (EPO OPS or USPTO Open Data Portal, per org secrets)',
+    parameterSchema: { type: 'object', properties: { query: { type: 'string', description: 'Technical keywords (title/abstract)' }, country: { type: 'string', default: 'US' }, cpc: { type: 'string' }, applicant: { type: 'string' }, published_after: { type: 'string' }, published_before: { type: 'string' }, max_results: { type: 'integer', default: 10 } }, required: ['query'] },
+  },
+  {
+    slug: 'funding_search', name: 'Funding Search', description: 'Search prior SBIR/STTR awards (NIH RePORTER, NSF Award Search, SBIR.gov when available)',
+    parameterSchema: { type: 'object', properties: { query: { type: 'string', description: 'Topic keywords' }, program: { type: 'string', enum: ['sbir', 'sttr', 'both'], default: 'both' }, sources: { type: 'array', items: { type: 'string', enum: ['nih', 'nsf', 'sbir_gov'] } }, year_from: { type: 'integer' }, year_to: { type: 'integer' }, max_results: { type: 'integer', default: 10 } }, required: ['query'] },
+  },
+  {
     slug: 'add_comment', name: 'Add Comment', description: 'File a margin comment anchored to quoted text in a project document',
     parameterSchema: { type: 'object', properties: { path: { type: 'string', description: 'Workspace-relative path of the document' }, quote: { type: 'string', description: 'Exact target text copied verbatim from the current file' }, body: { type: 'string', description: 'The comment body' } }, required: ['path', 'quote', 'body'] },
   },
@@ -155,6 +163,10 @@ export const ASSIGNMENTS = [
   // evidence.
   ['ra', 'verify_references'], ['reviewer', 'verify_references'],
   ['ra', 'web_search'], ['advisor', 'web_search'],
+  // Prior-art and prior-award landscape (SBIR/STTR + provisional patents):
+  // the roles that gather evidence; the reviewer checks novelty claims.
+  ['ra', 'patent_search'], ['advisor', 'patent_search'], ['reviewer', 'patent_search'],
+  ['ra', 'funding_search'], ['advisor', 'funding_search'],
   // Org knowledge library (story 006-003): the four roles that consume
   // guidance content. pm/analyst excluded by design — see the story's Notes.
   ['advisor', 'search_org_knowledge'], ['ra', 'search_org_knowledge'], ['reviewer', 'search_org_knowledge'], ['writer', 'search_org_knowledge'],

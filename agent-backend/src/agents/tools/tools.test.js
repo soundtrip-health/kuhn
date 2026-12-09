@@ -64,6 +64,15 @@ vi.mock('../search.js', () => ({
   arxivSearch: vi.fn(async () => []),
 }));
 vi.mock('../../db/file-activity.js', () => ({ recordFileEvent: vi.fn() }));
+vi.mock('../data-apis.js', () => ({
+  parseOpsCredentials: (v) => (typeof v === 'string' && v.includes(':') ? { key: v.split(':')[0], secret: v.split(':')[1] } : null),
+  opsPatentSearch: vi.fn(async () => ({ total: 1, query: 'q', results: [{ number: 'US1A1' }] })),
+  odpPatentSearch: vi.fn(async () => ({ total: 1, query: 'q', results: [{ number: 'US2' }] })),
+  nihReporterSearch: vi.fn(async () => ({ total: 1, results: [{ title: 'NIH award' }] })),
+  nsfAwardSearch: vi.fn(async () => { throw new Error('NSF Award Search failed: HTTP 503'); }),
+  sbirGovAvailable: vi.fn(async () => false),
+  sbirGovSearch: vi.fn(),
+}));
 // Issue #150: project memory — the SQL substance lives in db/memory.test.js.
 vi.mock('../../db/memory.js', () => {
   class MemoryError extends Error { constructor(code, message) { super(message); this.code = code; } }
@@ -157,13 +166,14 @@ import { applyProjectConfig } from '../project-config.js';
 import { getSecretValueForProject, listSecretNamesForProject } from '../../db/org-secrets.js';
 import { runScriptSandboxed } from '../../sandbox.js';
 import { pubmedSearch } from '../search.js';
+import { opsPatentSearch, odpPatentSearch, nihReporterSearch, sbirGovSearch } from '../data-apis.js';
 import { cancelQuestion, deliverReply } from '../questions.js';
 
 const ALL_GRANTS = [
   'file_read', 'file_list', 'file_move', 'file_write',
   'add_citation', 'add_reference', 'verify_references', 'manage_references',
   'add_comment', 'manage_comments',
-  'pubmed_search', 'arxiv_search', 'search_org_knowledge',
+  'pubmed_search', 'arxiv_search', 'search_org_knowledge', 'patent_search', 'funding_search',
   'run_script', 'ask_user', 'spawn_agent', 'project_config', 'list_slide_themes', 'list_typst_templates', 'search_kuhn_guide', 'list_doc_types',
   'project_memory', 'web_search',
 ];
@@ -226,6 +236,7 @@ const EXPECTED_ORDER = [
   'add_citation', 'add_reference', 'verify_references', 'update_reference', 'remove_reference',
   'add_comment', 'list_comments', 'reply_comment', 'resolve_comment',
   'pubmed_search', 'arxiv_search', 'search_org_knowledge',
+  'patent_search', 'funding_search',
   'list_scripts', 'list_secrets', 'run_script',
   'ask_user', 'dispatch_agent',
   'save_project_config',
@@ -637,5 +648,51 @@ describe('org-derived catalogs and secrets (STH-61 / secrets store)', () => {
     expect(getSecretValueForProject).toHaveBeenCalledWith(1, 'ncbi-api-key');
     expect(pubmedSearch).toHaveBeenCalledWith('sglt2', 5, { apiKey: 'ncbi-key-123' });
     expect(JSON.stringify(result)).not.toContain('ncbi-key-123');
+  });
+
+  it('patent_search prefers EPO OPS, falls back to USPTO ODP, and never echoes a credential', async () => {
+    const secrets = { 'epo-ops-credentials': 'opskey:opssecret', 'uspto-odp-api-key': 'odp-key-9' };
+    getSecretValueForProject.mockImplementation((_p, name) => secrets[name] ?? null);
+    const ctx = makeCtx({ agent: agent(['patent_search']) });
+    const tool = findTool(ctx, 'patent_search');
+
+    let result = await run(tool, { query: 'cochlear cooling', published_after: '2015' });
+    expect(opsPatentSearch).toHaveBeenCalledWith(
+      expect.objectContaining({ query: 'cochlear cooling', country: 'US', publishedAfter: '2015-01-01' }),
+      { credentials: { key: 'opskey', secret: 'opssecret' }, maxResults: 10 },
+    );
+    expect(result.content[0].text).toContain('"backend": "EPO OPS"');
+
+    delete secrets['epo-ops-credentials'];
+    result = await run(tool, { query: 'cochlear cooling' });
+    expect(odpPatentSearch).toHaveBeenCalledWith(expect.objectContaining({ query: 'cochlear cooling' }), { apiKey: 'odp-key-9', maxResults: 10 });
+    expect(result.content[0].text).toContain('abstracts are not available');
+    expect(JSON.stringify(result)).not.toMatch(/odp-key-9|opssecret/);
+
+    result = await run(tool, { query: 'x', country: 'EP' });
+    expect(result.isError).toBe(true);
+    expect(result.content[0].text).toContain('US filings only');
+
+    delete secrets['uspto-odp-api-key'];
+    result = await run(tool, { query: 'x' });
+    expect(result.isError).toBe(true);
+    expect(result.content[0].text).toContain('epo-ops-credentials');
+    expect(result.content[0].text).toContain('uspto-odp-api-key');
+
+    result = await run(tool, { query: 'x', published_after: 'last year' });
+    expect(result.content[0].text).toMatch(/dates must be YYYY/);
+    getSecretValueForProject.mockImplementation(() => null);
+  });
+
+  it('funding_search reports a failing source next to the others and the SBIR.gov coverage gap', async () => {
+    const ctx = makeCtx({ agent: agent(['funding_search']) });
+    const result = await run(findTool(ctx, 'funding_search'), { query: 'tinnitus', program: 'sbir' });
+    expect(result.isError).toBeUndefined();
+    const out = JSON.parse(result.content[0].text);
+    expect(out.sources.nih.results[0].title).toBe('NIH award');
+    expect(out.sources.nsf.error).toContain('HTTP 503');
+    expect(out.sources.sbir_gov.unavailable).toMatch(/DoD, DOE, NASA, USDA/);
+    expect(sbirGovSearch).not.toHaveBeenCalled();
+    expect(nihReporterSearch).toHaveBeenCalledWith(expect.objectContaining({ query: 'tinnitus', program: 'sbir' }), { maxResults: 10 });
   });
 });
