@@ -292,6 +292,13 @@ export const config = {
     // below anything that would crowd out the agent's own prompt.
     maxGuidanceBytes: parseInt(process.env.DOC_TYPE_GUIDANCE_MAX_BYTES || String(16 * 1024)),
   },
+  dataSources: {
+    // The curated data-source registry — data-sources/catalog.json, tagged
+    // by document type and rendered into lookup agents' system prompts.
+    catalogRoot: process.env.KUHN_DATA_SOURCES
+      || fileURLToPath(new URL('../../data-sources', import.meta.url)),
+    maxPromptSources: parseInt(process.env.DATA_SOURCES_PROMPT_MAX || '20'),
+  },
   ingest: {
     // Org-library ingestion bounds (story 006-002). Chunk sizes are in
     // characters (~4 chars/token: target ≈800 tokens, hard cap ≈1100).

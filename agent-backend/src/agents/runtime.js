@@ -23,6 +23,7 @@ import { recordChatRun, startChatJob } from '../db/chats.js';
 import { getProject } from '../db/projects.js';
 import { getOrgAgentPrompt } from '../db/org-agent-prompts.js';
 import { resolveDocType } from '../db/doc-types.js';
+import { dataSourcesForDocType, dataSourcesPromptSection } from '../db/data-sources.js';
 import { resolveProjectDir } from '../storage.js';
 import { publishProjectEvent } from '../project-events.js';
 import { log } from '../logger.js';
@@ -41,6 +42,9 @@ import { resolveBudgets } from '../db/org-budgets.js';
 import { requirementFailure, resolveCredential, resolveRoute } from './model-routing.js';
 
 const MAX_TURNS = parseInt(process.env.AGENT_MAX_TURNS || '50');
+// Agents holding any of these tools look things up, so they get the curated
+// data-source registry for the project's document type in their prompt.
+const LOOKUP_TOOLS = new Set(['web_search', 'search_org_knowledge', 'pubmed_search', 'arxiv_search']);
 
 /**
  * Run an agent task. The only contract the rest of the system sees.
@@ -605,6 +609,17 @@ async function runTask(task, internal, channel, state) {
   const docType = project?.project_type
     ? resolveDocType(project.org_id ?? null, project.project_type)
     : null;
+  // The curated data-source registry for this type (db/data-sources.js),
+  // only for agents that look things up. A registry failure must never
+  // stop a run: it just goes without the section.
+  let dataSources = [];
+  if (Array.isArray(agent.tools) && agent.tools.some((t) => LOOKUP_TOOLS.has(t))) {
+    try {
+      dataSources = dataSourcesForDocType(docType?.slug ?? project?.project_type ?? null);
+    } catch (err) {
+      log.warn('data_sources_unavailable', { projectId: Number(projectId), error: err.message });
+    }
+  }
 
   // Which document the user is looking at (STH-43). The chat client sends it
   // with every turn; other callers (check scripts, the REST route without
@@ -677,6 +692,7 @@ async function runTask(task, internal, channel, state) {
     profile: route.profile.slug, routeSource: route.source, difficulty: route.difficulty,
     endpoint: runtime.identity?.endpoint ?? route.profile.endpoint ?? null,
     resumeSession: sessionId, seeding, compose,
+    docType: docType?.slug ?? null, dataSources: dataSources.length,
   });
   // Routing diagnostics on the job row from the start (issue #112): a
   // running job already shows which profile/provider/model/endpoint it is
@@ -695,7 +711,7 @@ async function runTask(task, internal, channel, state) {
     },
   });
 
-  const systemPrompt = buildSystemPrompt(agent, projectDir, orgAddition, docType);
+  const systemPrompt = buildSystemPrompt(agent, projectDir, orgAddition, docType, dataSources);
   const prompt = await withProjectMemory(buildPrompt(input, taskContext), {
     agent, projectId, job, input, chatId, sessionId, continuation: state.continuation, seeding,
   });
@@ -1390,7 +1406,7 @@ function recordHandoffMemory({ job, agent, projectId, handoff }) {
   }
 }
 
-function buildSystemPrompt(agent, projectDir, orgAddition = null, docType = null) {
+function buildSystemPrompt(agent, projectDir, orgAddition = null, docType = null, dataSources = []) {
   const parts = [
     agent.system_prompt,
     '',
@@ -1434,6 +1450,10 @@ function buildSystemPrompt(agent, projectDir, orgAddition = null, docType = null
     );
     if (docType.guidance) parts.push('', docType.guidance);
   }
+  // The data-source registry rides with the document type: where to look,
+  // for this kind of document. Already filtered to lookup agents.
+  const sourcesSection = dataSourcesPromptSection(dataSources);
+  if (sourcesSection) parts.push('', sourcesSection);
   // Issue #67: org-owner guardrails go AFTER the runtime block so they can
   // never shadow the tool contract, and are framed as policy on top of the
   // role — they may restrict, never expand, what the agent can do.

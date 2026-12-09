@@ -66,6 +66,16 @@ The footer offers "Skip for now" on the first step and "Save & close" afterwards
 
 **Gotchas.** The server rejects a type that is not in the organization's list with `projectType must be one of: …`. A type that was disabled later stays on the projects that already use it.
 
+## Reputable data sources
+
+**What it does.** Kuhn keeps a curated registry of authoritative databases, APIs, guidance portals and statutes/regulations (PubMed, ClinicalTrials.gov, FDA and ICH guidance, NIH RePORTER, Grants.gov, …), each tagged with the document types it serves. For every task, the agents that look things up (research assistant, advisor, reviewer, and any agent holding a search tool) get a "Reputable data sources" section listing the sources for the project's type, which Kuhn tool queries each one, and whether it needs an API key. They prefer these over secondary summaries and the open web.
+
+**How to use it.** Nothing to switch on: it follows the project type. Ask an agent "which sources are you using for this?" to see the list it was given. The registry is maintained in the Kuhn repository (`data-sources/catalog.json`).
+
+**Prerequisites.** None. Sources marked `key-required` are only reachable through their tool once the matching organization secret is set (Org admin, "Secrets").
+
+**Gotchas.** It is guidance, not a whitelist: an agent may still cite a source outside the registry, and should say why it is credible. An organization-defined type that does not replace a catalog type gets only the general (every-type) sources. Organizations cannot edit the registry yet.
+
 ## Project configuration
 
 **What it does.** The wizard's final save (`PUT /api/projects/:id/config`) stores `title`, `project_type`, `research_question`, `deliverables`, `timeline`, `source_materials`, optional `notes` and `template`, and writes the same fields to `project.json` at the workspace root for agents to read. Draft saves (`draft: true`) keep the answers server-side and write nothing to disk.
