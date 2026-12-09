@@ -297,7 +297,7 @@ export const config = {
     // by document type and rendered into lookup agents' system prompts.
     catalogRoot: process.env.KUHN_DATA_SOURCES
       || fileURLToPath(new URL('../../data-sources', import.meta.url)),
-    maxPromptSources: parseInt(process.env.DATA_SOURCES_PROMPT_MAX || '20'),
+    maxPromptSources: parseInt(process.env.DATA_SOURCES_PROMPT_MAX || '30'),
   },
   ingest: {
     // Org-library ingestion bounds (story 006-002). Chunk sizes are in

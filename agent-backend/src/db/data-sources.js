@@ -180,7 +180,7 @@ export function listCatalogDataSources() {
  * is nothing to say. Capped by config.dataSources.maxPromptSources so a
  * large registry can never crowd out the agent's own prompt.
  */
-const DEFAULT_PROMPT_SOURCES = 20;
+const DEFAULT_PROMPT_SOURCES = 30;
 
 export function dataSourcesPromptSection(sources, { max = config.dataSources?.maxPromptSources ?? DEFAULT_PROMPT_SOURCES } = {}) {
   if (!Array.isArray(sources) || sources.length === 0) return null;

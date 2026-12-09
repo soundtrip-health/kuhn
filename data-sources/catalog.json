@@ -123,6 +123,170 @@
       "tags": ["rwe", "pharmacoepidemiology", "methods"]
     },
     {
+      "id": "sba-sbir-policy-directive",
+      "title": "SBA SBIR/STTR Policy Directive (May 2023)",
+      "publisher": "US Small Business Administration",
+      "url": "https://www.sbir.gov/about/policies",
+      "kind": "statute-regulation",
+      "access": "public",
+      "license": "US government work (public domain)",
+      "doc_types": ["sbir-sttr"],
+      "tags": ["sbir", "sttr", "policy"],
+      "notes": "The controlling rules: phases, eligibility, work share, PI employment, award sizes, data rights"
+    },
+    {
+      "id": "pl-119-83",
+      "title": "P.L. 119-83 — SBIR/STTR reauthorization to Sept 30, 2031",
+      "publisher": "US Congress (GPO govinfo)",
+      "url": "https://www.govinfo.gov/content/pkg/PLAW-119publ83/html/PLAW-119publ83.htm",
+      "kind": "statute-regulation",
+      "access": "public",
+      "license": "US government work (public domain)",
+      "doc_types": ["sbir-sttr"],
+      "tags": ["sbir", "sttr", "statute"],
+      "notes": "2026 changes: security-risk denials, per-firm proposal caps from FY2027, $30M strategic breakthrough awards, TABA"
+    },
+    {
+      "id": "ecfr-13-cfr-121-702",
+      "title": "13 CFR 121.702 — SBIR/STTR size and eligibility",
+      "publisher": "US Office of the Federal Register",
+      "url": "https://www.ecfr.gov/current/title-13/section-121.702",
+      "kind": "statute-regulation",
+      "access": "public",
+      "license": "US government work (public domain)",
+      "doc_types": ["sbir-sttr"],
+      "tags": ["sbir", "sttr", "eligibility"],
+      "notes": "Ownership/control and the 500-employee limit"
+    },
+    {
+      "id": "sbir-gov-foreign-disclosures",
+      "title": "SBIR.gov — required foreign-affiliation disclosures",
+      "publisher": "US Small Business Administration",
+      "url": "https://www.sbir.gov/foreign_disclosures",
+      "kind": "guidance-portal",
+      "access": "public",
+      "license": "US government work (public domain)",
+      "doc_types": ["sbir-sttr"],
+      "tags": ["sbir", "sttr", "foreign-risk"]
+    },
+    {
+      "id": "nih-sbir-sttr-application-guide",
+      "title": "NIH SBIR/STTR Application Guide (SF424 FORMS-I)",
+      "publisher": "US National Institutes of Health",
+      "url": "https://grants.nih.gov/grants/how-to-apply-application-guide/forms-i/sbir-sttr-forms-i.pdf",
+      "kind": "guidance-portal",
+      "access": "public",
+      "license": "US government work (public domain)",
+      "doc_types": ["sbir-sttr"],
+      "tags": ["sbir", "sttr", "nih", "instructions"],
+      "notes": "Section-by-section NIH instructions incl. the Commercialization Plan (B.440)"
+    },
+    {
+      "id": "nih-page-limits",
+      "title": "NIH Table of Page Limits",
+      "publisher": "US National Institutes of Health",
+      "url": "https://grants.nih.gov/grants/forms_page_limits.htm",
+      "kind": "guidance-portal",
+      "access": "public",
+      "license": "US government work (public domain)",
+      "doc_types": ["sbir-sttr", "grant"],
+      "tags": ["nih", "page-limits"],
+      "notes": "Authoritative limits by activity code; the NOFO overrides"
+    },
+    {
+      "id": "nih-seed",
+      "title": "NIH SEED — small business resource center",
+      "publisher": "US National Institutes of Health",
+      "url": "https://seed.nih.gov/resource-center",
+      "kind": "guidance-portal",
+      "access": "public",
+      "license": "US government site; some items contractor-authored — link, do not copy",
+      "doc_types": ["sbir-sttr"],
+      "tags": ["sbir", "sttr", "nih", "training"],
+      "notes": "Tutorials, Target Product Profile templates, regulatory/business consultations"
+    },
+    {
+      "id": "nsf-sbir-26-510",
+      "title": "NSF SBIR/STTR solicitation NSF 26-510",
+      "publisher": "US National Science Foundation",
+      "url": "https://www.nsf.gov/funding/opportunities/small-business-innovation-research-small-business-technology/nsf26-510/solicitation",
+      "kind": "guidance-portal",
+      "access": "public",
+      "license": "US government work (public domain)",
+      "doc_types": ["sbir-sttr"],
+      "tags": ["sbir", "sttr", "nsf"],
+      "notes": "Phase I/II/Fast-Track rules, award sizes, deadlines, review criteria"
+    },
+    {
+      "id": "nsf-seedfund",
+      "title": "NSF America's Seed Fund (seedfund.nsf.gov)",
+      "publisher": "US National Science Foundation",
+      "url": "https://seedfund.nsf.gov/",
+      "kind": "guidance-portal",
+      "access": "public",
+      "license": "US government work (public domain)",
+      "doc_types": ["sbir-sttr"],
+      "tags": ["sbir", "sttr", "nsf"],
+      "notes": "Project Pitch, Project Description headings, commercialization plan, merit review"
+    },
+    {
+      "id": "dod-dsip",
+      "title": "DoD SBIR/STTR Innovation Portal (DSIP)",
+      "publisher": "US Department of Defense (\"Department of War\")",
+      "url": "https://www.dodsbirsttr.mil/",
+      "kind": "database",
+      "access": "registration-required",
+      "license": "US government work (public domain)",
+      "doc_types": ["sbir-sttr"],
+      "tags": ["sbir", "sttr", "dod", "topics"],
+      "notes": "Topics, topic Q&A, release instructions and the only DoD submission portal"
+    },
+    {
+      "id": "doe-sbir",
+      "title": "DOE SBIR/STTR programs",
+      "publisher": "US Department of Energy",
+      "url": "https://science.osti.gov/sbir",
+      "kind": "guidance-portal",
+      "access": "public",
+      "license": "US government work (public domain)",
+      "doc_types": ["sbir-sttr"],
+      "tags": ["sbir", "sttr", "doe"]
+    },
+    {
+      "id": "nasa-sbir",
+      "title": "NASA SBIR/STTR program information hub",
+      "publisher": "NASA",
+      "url": "https://www.nasa.gov/sbir_sttr/nasa-sbir-sttr-program-program-year-2026-information-hub/",
+      "kind": "guidance-portal",
+      "access": "public",
+      "license": "US government work (public domain)",
+      "doc_types": ["sbir-sttr"],
+      "tags": ["sbir", "sttr", "nasa"]
+    },
+    {
+      "id": "usda-nifa-sbir",
+      "title": "USDA NIFA SBIR/STTR program information",
+      "publisher": "USDA National Institute of Food and Agriculture",
+      "url": "https://www.nifa.usda.gov/grants/programs/sbir-sttr/program-information",
+      "kind": "guidance-portal",
+      "access": "public",
+      "license": "US government work (public domain)",
+      "doc_types": ["sbir-sttr"],
+      "tags": ["sbir", "sttr", "usda"]
+    },
+    {
+      "id": "sam-gov",
+      "title": "SAM.gov — entity registration (UEI)",
+      "publisher": "US General Services Administration",
+      "url": "https://sam.gov/",
+      "kind": "database",
+      "access": "registration-required",
+      "license": "US government work (public domain)",
+      "doc_types": ["sbir-sttr", "grant"],
+      "tags": ["registration"],
+      "notes": "Active registration and UEI are prerequisites for any federal award — start weeks ahead"
+    },
+    {
       "id": "nih-reporter",
       "title": "NIH RePORTER",
       "publisher": "US National Institutes of Health",
@@ -130,7 +294,7 @@
       "kind": "database",
       "access": "public",
       "license": "US government work",
-      "doc_types": ["grant"],
+      "doc_types": ["grant", "sbir-sttr"],
       "tags": ["funding", "awards", "nih"],
       "notes": "Funded NIH projects and abstracts (SBIR/STTR via funding_search): prior work, competitors, what a study section has funded",
       "tool": "funding_search"
@@ -143,7 +307,7 @@
       "kind": "database",
       "access": "public",
       "license": "US government work",
-      "doc_types": ["grant"],
+      "doc_types": ["grant", "sbir-sttr"],
       "tool": "funding_search",
       "tags": ["funding", "awards", "nsf", "sbir"],
       "notes": "NSF awards incl. SBIR/STTR (America's Seed Fund) with abstracts"
@@ -156,7 +320,7 @@
       "kind": "database",
       "access": "public",
       "license": "US government work",
-      "doc_types": ["grant"],
+      "doc_types": ["grant", "sbir-sttr"],
       "tool": "funding_search",
       "tags": ["funding", "awards", "sbir", "sttr"],
       "notes": "The only cross-agency (DoD, DOE, NASA, USDA …) SBIR/STTR award source; its API has been down for maintenance since 2025 — funding_search uses it when it answers"
@@ -169,7 +333,7 @@
       "kind": "api",
       "access": "registration-required",
       "license": "EPO OPS terms of use (fair-use limits)",
-      "doc_types": ["grant"],
+      "doc_types": ["grant", "sbir-sttr"],
       "tool": "patent_search",
       "tags": ["patents", "prior-art"],
       "notes": "Worldwide bibliographic data and abstracts (US included); patent_search's preferred backend — org secret epo-ops-credentials"
@@ -182,7 +346,7 @@
       "kind": "api",
       "access": "key-required",
       "license": "US government work (public domain)",
-      "doc_types": ["grant"],
+      "doc_types": ["grant", "sbir-sttr"],
       "tool": "patent_search",
       "tags": ["patents", "prior-art", "status"],
       "notes": "Authoritative US application status, dates, parties and CPC (no abstract search) — org secret uspto-odp-api-key"
@@ -195,7 +359,7 @@
       "kind": "database",
       "access": "public",
       "license": "US government work (public domain)",
-      "doc_types": ["grant"],
+      "doc_types": ["grant", "sbir-sttr"],
       "tags": ["patents", "prior-art", "full-text"],
       "notes": "Full-text US patent search for humans (no API): point the user here for claim-level searching"
     },
@@ -230,7 +394,7 @@
       "kind": "database",
       "access": "public",
       "license": "US government work",
-      "doc_types": ["grant"],
+      "doc_types": ["grant", "sbir-sttr"],
       "tags": ["funding", "opportunities"],
       "notes": "The authoritative notice of funding opportunity (NOFO) for most federal grants"
     }

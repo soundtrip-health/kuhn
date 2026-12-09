@@ -156,8 +156,8 @@ reviewed on the Scripts tab, not here.
 **What it does.** The Kuhn knowledge catalog (`guidance-docs/catalog.json`): curated
 packages of reporting standards, regulatory guidance and style references such as "General
 scientific writing", "Biosciences" with the sub-packages "Clinical trials", "Regulatory
-(FDA/ICH/EMA)" and "Drug development", "Machine learning" and "Statistics & reproducible
-methods". Enabling an item imports it into the organization's library, where the same
+(FDA/ICH/EMA)" and "Drug development", "Machine learning", "Statistics & reproducible
+methods" and "SBIR/STTR applications". Enabling an item imports it into the organization's library, where the same
 search serves it to agents alongside your own uploads.
 
 **How to use it.** Tick a package's checkbox to enable all of its available items, or

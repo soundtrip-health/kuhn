@@ -29,7 +29,10 @@ guidance/
 ├── rct-protocol/               # FDA RCT protocols
 │   ├── src/
 │   └── *.md
-├── grant-application/          # NIH, SBIR, bespoke grants
+├── grant-application/          # NIH, NSF, foundation and bespoke grants
+│   ├── src/
+│   └── *.md
+├── sbir-sttr/                  # SBIR/STTR: solicitation, agency rules, commercialization evidence
 │   ├── src/
 │   └── *.md
 ├── manuscript/                 # Scientific manuscripts
