@@ -116,6 +116,74 @@
       "parent": null,
       "description": "Geoscience data standards and environmental reporting guidance.",
       "items": []
+    },
+    {
+      "id": "sbir-sttr",
+      "title": "SBIR/STTR applications",
+      "parent": null,
+      "description": "US Small Business Innovation Research / Technology Transfer applications: program rules, agency formats and page limits, commercialization plans, drafting checklist, plus the SBA Policy Directive and the 2026 reauthorization act.",
+      "items": [
+        {
+          "id": "sbir-sttr/program-rules",
+          "title": "SBIR/STTR program rules (eligibility, work share, award sizes, limits, foreign-risk disclosure)",
+          "path": "sbir-sttr/program-rules.md",
+          "version": 1,
+          "kind": "document",
+          "source_url": "https://www.sbir.gov/about/policies",
+          "license": "Kuhn-authored",
+          "tags": ["sbir", "sttr", "eligibility", "rules"]
+        },
+        {
+          "id": "sbir-sttr/agency-formats",
+          "title": "SBIR/STTR by agency — NIH, NSF, DoD structure, page limits and review criteria",
+          "path": "sbir-sttr/agency-formats.md",
+          "version": 1,
+          "kind": "document",
+          "source_url": "https://grants.nih.gov/grants/forms_page_limits.htm",
+          "license": "Kuhn-authored",
+          "tags": ["sbir", "sttr", "nih", "nsf", "dod", "page-limits"]
+        },
+        {
+          "id": "sbir-sttr/commercialization-plan",
+          "title": "The SBIR/STTR commercialization plan (NIH, NSF, DoD)",
+          "path": "sbir-sttr/commercialization-plan.md",
+          "version": 1,
+          "kind": "document",
+          "source_url": "https://grants.nih.gov/grants/how-to-apply-application-guide/forms-i/sbir-sttr-forms-i.pdf",
+          "license": "Kuhn-authored",
+          "tags": ["sbir", "sttr", "commercialization", "market"]
+        },
+        {
+          "id": "sbir-sttr/drafting-checklist",
+          "title": "SBIR/STTR drafting checklist",
+          "path": "sbir-sttr/drafting-checklist.md",
+          "version": 1,
+          "kind": "document",
+          "source_url": null,
+          "license": "Kuhn-authored",
+          "tags": ["sbir", "sttr", "checklist", "integrity"]
+        },
+        {
+          "id": "sbir-sttr/sba-policy-directive-2023",
+          "title": "SBA SBIR/STTR Policy Directive (effective May 3, 2023)",
+          "path": "sbir-sttr/sba-sbir-sttr-policy-directive-2023-05.pdf",
+          "version": 1,
+          "kind": "document",
+          "source_url": "https://www.sbir.gov/sites/default/files/SBA%20SBIR_STTR_POLICY_DIRECTIVE_May2023.pdf",
+          "license": "US government work (public domain, 17 USC 105)",
+          "tags": ["sbir", "sttr", "policy", "primary-source"]
+        },
+        {
+          "id": "sbir-sttr/pl-119-83",
+          "title": "Public Law 119-83 — SBIR/STTR reauthorization through Sept 30, 2031 (Apr 13, 2026)",
+          "path": "sbir-sttr/pl-119-83-sbir-sttr-reauthorization-2026.pdf",
+          "version": 1,
+          "kind": "document",
+          "source_url": "https://www.govinfo.gov/content/pkg/PLAW-119publ83/html/PLAW-119publ83.htm",
+          "license": "US government work (public domain, 17 USC 105)",
+          "tags": ["sbir", "sttr", "statute", "primary-source"]
+        }
+      ]
     }
   ]
 }

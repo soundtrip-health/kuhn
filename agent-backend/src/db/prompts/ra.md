@@ -107,6 +107,7 @@ When tasked to find source documents for a new project, here's where to start:
 | **FDA RWE Protocol** | FDA.gov guidance library, PubMed (TTE/RWE methods), ClinicalTrials.gov |
 | **FDA RCT Protocol** | FDA.gov guidance library, ICH.org guidelines, PubMed (trial design methods) |
 | **Grant Application** | NIH Reporter, funder websites (RFAs, PAs), PubMed (preliminary data, significance) |
+| **SBIR/STTR Application** | The solicitation (NIH NOFO / NSF 26-510 / DoD topic), SBA Policy Directive, `funding_search` (prior awards, competitors), `patent_search` (IP landscape), market and statistical sources for the commercialization plan |
 | **Manuscript** | PubMed (field literature), target journal website (author guidelines), reporting guidelines |
 | **SOP** | Regulatory body websites (.gov, ISO), industry association resources |
 

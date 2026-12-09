@@ -32,7 +32,7 @@ reach anything. The registry tells agents where authority lives.
 
 Order matters. Agents see the type-specific sources first, then the `"*"`
 ones, each group in manifest order. The prompt is capped at
-`DATA_SOURCES_PROMPT_MAX` entries (default 20), so put the most authoritative
+`DATA_SOURCES_PROMPT_MAX` entries (default 30), so put the most authoritative
 sources first.
 
 ## Curation rules

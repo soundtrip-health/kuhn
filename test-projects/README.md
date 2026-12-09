@@ -19,6 +19,7 @@ model calls; these projects verify the *product* with real agent runs.
 |---|-----------|-------------------|
 | 1 | [`01-kuhn-manuscript/`](01-kuhn-manuscript/) | The core writing loop: wizard intake with seed-doc uploads, seeding pipeline, all six agents, `/cite`, review, slides, PDF render + docx/tex export. A manuscript about Kuhn itself (recreates the long-lived Test-Org1/Proj1 dev project from the ground up). |
 | 2 | [`02-nsduh-psychedelics/`](02-nsduh-psychedelics/) | The data-analysis loop: a real Postgres database (NSDUH 2023 public-use file) on the internal sandbox network, the **org secrets store** (write-only credentials), analyst `run_script` with secret injection, SQL + survey-weighted statistics, generated tables + figures, and a results manuscript built on them. Doubles as the **admin's guide** to wiring a real deployment to a private data warehouse with fine-grained DB permissions. |
+| 3 | [`03-sbir-phase-i/`](03-sbir-phase-i/) | The SBIR/STTR document type: wizard hints and `nih-grant` preselection, the injected data-source registry, `funding_search` (live NIH/NSF awards) and `patent_search` (needs an EPO OPS or USPTO secret), the SBIR/STTR knowledge package, `page_limits:` for a 6-page Phase I Research Strategy, and the AI-originality and no-invented-numbers guardrails. |
 
 ## Common workflow
 

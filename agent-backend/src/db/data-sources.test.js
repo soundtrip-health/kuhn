@@ -141,6 +141,15 @@ describe('the shipped data-sources/catalog.json', () => {
     }
   });
 
+  it('fits every shipped document type\'s sources under the prompt cap', () => {
+    const docTypes = JSON.parse(readFileSync(join(REPO, 'doc-types/catalog.json'), 'utf-8'));
+    const cap = config.dataSources.maxPromptSources;
+    for (const t of docTypes.types) {
+      const n = shipped.sources.filter((s) => s.doc_types.includes(t.slug) || s.doc_types.includes('*')).length;
+      expect(n, `${t.slug} has ${n} sources, cap ${cap}`).toBeLessThanOrEqual(cap);
+    }
+  });
+
   it('gives every shipped document type at least one specific source', () => {
     const docTypes = JSON.parse(readFileSync(join(REPO, 'doc-types/catalog.json'), 'utf-8'));
     for (const t of docTypes.types) {
