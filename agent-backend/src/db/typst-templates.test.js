@@ -87,14 +87,14 @@ describe('seedTypstTemplateCatalog', () => {
     config.typstTemplates.catalogRoot = resolve(__dirname, '../../../typst-templates');
     try {
       const m = await tpl.loadTemplateManifest();
-      expect(m.templates.map((t) => t.name)).toEqual(expect.arrayContaining(['default', 'nih-grant', 'manuscript']));
+      expect(m.templates.map((t) => t.name)).toEqual(expect.arrayContaining(['default', 'nih-grant', 'manuscript', 'uspto-provisional']));
       for (const t of m.templates) {
         const src = await tpl.readCatalogTemplateFile(t.path);
         expect(tpl.templateNameFromSource(src)).toBe(t.name);
         expect(src).toMatch(/#let conf\(/);
         if (t.docx) expect(await tpl.templateFileExists(t.docx)).toBe(true);
       }
-      expect(m.templates.filter((t) => t.docx).map((t) => t.name)).toEqual(['nih-grant', 'manuscript']);
+      expect(m.templates.filter((t) => t.docx).map((t) => t.name)).toEqual(['nih-grant', 'manuscript', 'uspto-provisional']);
     } finally {
       config.typstTemplates.catalogRoot = saved;
     }

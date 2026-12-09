@@ -20,6 +20,13 @@
       "path": "manuscript.typ",
       "description": "Submission draft: US letter, 1 in margins, Times 12 pt, double-spaced, line and page numbers, title block with authors and abstract",
       "docx": "manuscript.docx"
+    },
+    {
+      "name": "uspto-provisional",
+      "title": "USPTO patent specification (provisional)",
+      "path": "uspto-provisional.typ",
+      "description": "37 CFR 1.52: US letter, 2.5 cm margins, Times 12 pt, 1.5-spaced, centred page numbers, bold [0001] paragraph numbers; Claims and Abstract headings start a new page",
+      "docx": "uspto-provisional.docx"
     }
   ]
 }
