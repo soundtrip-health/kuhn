@@ -207,7 +207,8 @@ promotion is refused if the project file changed after you reviewed it.
 ## Secrets
 
 **What it does.** Named credentials agents use server-side: a database DSN the Analyst's
-sandboxed scripts connect with, an `ncbi-api-key` for higher PubMed rate limits, or a
+sandboxed scripts connect with, an `ncbi-api-key` for higher PubMed rate limits,
+`epo-ops-credentials` or `uspto-odp-api-key` for patent search (see `citations.md`), or a
 provider API key referenced by a model profile. Values are write-only: they can be
 replaced or deleted, never viewed, and they are never shown to agents or models.
 

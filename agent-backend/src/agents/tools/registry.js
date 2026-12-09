@@ -38,6 +38,8 @@ import { createFileTools } from './files.js';
 import { createReferenceTools } from './references.js';
 import { createCommentTools } from './comments.js';
 import { createLiteratureTools } from './literature.js';
+import { createPatentTools } from './patents.js';
+import { createFundingTools } from './funding.js';
 import { createScriptTools } from './scripts.js';
 import { createInteractionTools } from './interaction.js';
 import { createProjectTools } from './project.js';
@@ -55,6 +57,8 @@ const DOMAIN_TOOL_FACTORIES = [
   createReferenceTools,
   createCommentTools,
   createLiteratureTools,
+  createPatentTools,
+  createFundingTools,
   createScriptTools,
   createInteractionTools,
   createProjectTools,

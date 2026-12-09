@@ -44,7 +44,7 @@ import { requirementFailure, resolveCredential, resolveRoute } from './model-rou
 const MAX_TURNS = parseInt(process.env.AGENT_MAX_TURNS || '50');
 // Agents holding any of these tools look things up, so they get the curated
 // data-source registry for the project's document type in their prompt.
-const LOOKUP_TOOLS = new Set(['web_search', 'search_org_knowledge', 'pubmed_search', 'arxiv_search']);
+const LOOKUP_TOOLS = new Set(['web_search', 'search_org_knowledge', 'pubmed_search', 'arxiv_search', 'patent_search', 'funding_search']);
 
 /**
  * Run an agent task. The only contract the rest of the system sees.
