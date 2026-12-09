@@ -95,7 +95,9 @@ const countIn = (text, needle) => text.split(needle).length - 1;
 async function main() {
   backend = startBackend();
   await waitFor(healthy, { label: 'backend' });
-  vite = spawn('npx', ['vite', '--port', String(VITE_PORT), '--strictPort'], {
+  // --bypass-lock: vite >= 8.4 refuses a second dev server per project; this
+  // check runs its own on a private port, beside any `npm run dev` you have up.
+  vite = spawn('npx', ['vite', '--port', String(VITE_PORT), '--strictPort', '--bypass-lock'], {
     cwd: join(REPO, 'webapp'),
     env: { ...process.env, VITE_BACKEND_URL: BACKEND },
     stdio: ['ignore', 'pipe', 'pipe'],
