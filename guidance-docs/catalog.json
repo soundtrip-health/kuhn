@@ -184,6 +184,74 @@
           "tags": ["sbir", "sttr", "statute", "primary-source"]
         }
       ]
+    },
+    {
+      "id": "patents-provisional",
+      "title": "Provisional patent applications (US)",
+      "parent": null,
+      "description": "Drafting US provisional patent applications: filing requirements, format, fees and deadlines; specification drafting for written description and enablement; drawings; prior-art searching; and the USPTO's 2024–2025 AI guidance.",
+      "items": [
+        {
+          "id": "patents-provisional/provisional-requirements",
+          "title": "US provisional applications — requirements, format, fees, deadlines, inventorship, confidentiality",
+          "path": "patents-provisional/provisional-requirements.md",
+          "version": 1,
+          "kind": "document",
+          "source_url": "https://www.uspto.gov/patents/basics/apply/provisional-application",
+          "license": "Kuhn-authored",
+          "tags": ["patent", "provisional", "requirements", "fees"]
+        },
+        {
+          "id": "patents-provisional/specification-drafting",
+          "title": "Drafting a provisional specification that supports later claims",
+          "path": "patents-provisional/specification-drafting.md",
+          "version": 1,
+          "kind": "document",
+          "source_url": "https://www.uspto.gov/web/offices/pac/mpep/s2163.html",
+          "license": "Kuhn-authored",
+          "tags": ["patent", "provisional", "drafting", "written-description", "enablement"]
+        },
+        {
+          "id": "patents-provisional/drawings",
+          "title": "Patent drawings (37 CFR 1.84) in brief",
+          "path": "patents-provisional/drawings.md",
+          "version": 1,
+          "kind": "document",
+          "source_url": "https://www.uspto.gov/web/offices/pac/mpep/s608.html",
+          "license": "Kuhn-authored",
+          "tags": ["patent", "drawings"]
+        },
+        {
+          "id": "patents-provisional/prior-art-search",
+          "title": "Prior-art search for a provisional",
+          "path": "patents-provisional/prior-art-search.md",
+          "version": 1,
+          "kind": "document",
+          "source_url": "https://www.uspto.gov/7Steps",
+          "license": "Kuhn-authored",
+          "tags": ["patent", "prior-art", "search", "confidentiality"]
+        },
+        {
+          "id": "patents-provisional/uspto-ai-inventorship-2025",
+          "title": "USPTO Revised Inventorship Guidance for AI-Assisted Inventions (90 FR 54636, Nov 28, 2025)",
+          "path": "patents-provisional/uspto-revised-inventorship-guidance-ai-2025-11.pdf",
+          "version": 1,
+          "kind": "document",
+          "source_url": "https://www.govinfo.gov/content/pkg/FR-2025-11-28/html/2025-21457.htm",
+          "license": "US government work (public domain, 17 USC 105)",
+          "tags": ["patent", "inventorship", "ai", "primary-source"]
+        },
+        {
+          "id": "patents-provisional/uspto-ai-tools-2024",
+          "title": "USPTO guidance on use of AI-based tools in practice before the USPTO (89 FR 25609, Apr 11, 2024)",
+          "path": "patents-provisional/uspto-ai-tools-practitioner-guidance-2024-04.pdf",
+          "version": 1,
+          "kind": "document",
+          "source_url": "https://www.govinfo.gov/content/pkg/FR-2024-04-11/html/2024-07629.htm",
+          "license": "US government work (public domain, 17 USC 105)",
+          "tags": ["patent", "ai", "duty-of-candor", "primary-source"]
+        }
+      ]
     }
   ]
 }

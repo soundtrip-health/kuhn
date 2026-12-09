@@ -35,3 +35,4 @@ and edition/version must be re-verified by a curator before an item enters
 | Statistics & reproducible methods | [statistics-reproducible-methods.md](statistics-reproducible-methods.md) |
 | Environmental & earth sciences | [environmental-earth-sciences.md](environmental-earth-sciences.md) |
 | SBIR/STTR applications | [sbir-sttr.md](sbir-sttr.md) |
+| Provisional patent applications (US) | [patents-provisional.md](patents-provisional.md) |

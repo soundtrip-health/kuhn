@@ -157,7 +157,7 @@ reviewed on the Scripts tab, not here.
 packages of reporting standards, regulatory guidance and style references such as "General
 scientific writing", "Biosciences" with the sub-packages "Clinical trials", "Regulatory
 (FDA/ICH/EMA)" and "Drug development", "Machine learning", "Statistics & reproducible
-methods" and "SBIR/STTR applications". Enabling an item imports it into the organization's library, where the same
+methods", "SBIR/STTR applications" and "Provisional patent applications (US)". Enabling an item imports it into the organization's library, where the same
 search serves it to agents alongside your own uploads.
 
 **How to use it.** Tick a package's checkbox to enable all of its available items, or
@@ -252,8 +252,9 @@ disabling it brings the Kuhn theme back. There is no delete, only disable.
 
 **What it does.** Typst page-layout templates: paper, margins, font and spacing for PDF
 renders, optionally paired with a Word reference `.docx` so Word exports match. Kuhn ships
-"Pandoc default" (`default`), "NIH grant attachment" (`nih-grant`) and "Journal
-manuscript" (`manuscript`); the last two carry a Word reference.
+"Pandoc default" (`default`), "NIH grant attachment" (`nih-grant`), "Journal
+manuscript" (`manuscript`) and "USPTO patent specification (provisional)"
+(`uspto-provisional`); all but the first carry a Word reference.
 
 **How to use it.** "Kuhn templates" lists the catalog, noting "Word reference for docx
 export" or "PDF only (docx exports use Pandoc's stock styles)". "Organization templates"

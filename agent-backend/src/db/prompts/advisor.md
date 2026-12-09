@@ -35,6 +35,9 @@ guidance/
 ├── sbir-sttr/                  # SBIR/STTR: solicitation, agency rules, commercialization evidence
 │   ├── src/
 │   └── *.md
+├── provisional-patent/         # US provisional: requirements, drafting for support, prior art
+│   ├── src/
+│   └── *.md
 ├── manuscript/                 # Scientific manuscripts
 │   ├── src/
 │   └── *.md

@@ -42,6 +42,17 @@ SPECS = {
         line_numbers=True, page_numbers=True,
         heading_space_before=240, heading_space_after=0,
     ),
+    # 37 CFR 1.52: 1.5-spaced 12 pt nonscript text, >= 2.5 cm left / 2.0 cm
+    # other margins (1 in all round here), consecutive page numbers. Word
+    # export cannot add the [0001] paragraph numbers — Word users apply them
+    # with a numbered paragraph style, or file the PDF.
+    'uspto-provisional': dict(
+        font='Times New Roman', size_half_pt=24,
+        line=360, after=120, first_line_indent=0,
+        margins=dict(top=1440, right=1440, bottom=1440, left=1440, header=720, footer=720),
+        line_numbers=False, page_numbers=True,
+        heading_space_before=240, heading_space_after=120,
+    ),
 }
 
 LETTER = '<w:pgSz w:w="12240" w:h="15840"/>'

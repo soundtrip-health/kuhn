@@ -70,7 +70,7 @@ Markdown is the canonical format; everything else is produced from it on demand.
 
 ## Word reference documents and the project default template
 
-**What it does.** Each Typst template can carry a Word reference document (`.docx`) whose page setup and styles Pandoc applies to Word exports, so the `.docx` paginates like the PDF. Kuhn ships one for `nih-grant` and one for `manuscript`; `default` has none and gets Pandoc's stock styles.
+**What it does.** Each Typst template can carry a Word reference document (`.docx`) whose page setup and styles Pandoc applies to Word exports, so the `.docx` paginates like the PDF. Kuhn ships one for `nih-grant`, `manuscript` and `uspto-provisional` (Word exports of a patent specification get the page format but not the `[0001]` paragraph numbers — apply a numbered paragraph style in Word, or file the PDF); `default` has none and gets Pandoc's stock styles.
 
 **How to use it.** Set `template:` in the document's front matter or a project default in the setup wizard's "Page layout" select; the Word export picks the matching reference document by itself. Organization owners can attach a reference document to an uploaded org template on the "Templates" tab of the organization admin ("A .docx whose page setup and styles Word exports of this template should use"); an active org template shadows a Kuhn template of the same name for both PDF and Word (see `org-admin.md`).
 

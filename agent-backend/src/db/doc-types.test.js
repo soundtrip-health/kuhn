@@ -59,7 +59,7 @@ describe('validateDocTypeManifest', () => {
   it('the shipped doc-types/catalog.json validates and carries the shipped types', async () => {
     const raw = JSON.parse(readFileSync(resolve(__dirname, '../../../doc-types/catalog.json'), 'utf-8'));
     expect(() => types.validateDocTypeManifest(raw)).not.toThrow();
-    expect(raw.types.map((t) => t.slug)).toEqual(['manuscript', 'rwe-protocol', 'rct-protocol', 'grant', 'sbir-sttr', 'sop']);
+    expect(raw.types.map((t) => t.slug)).toEqual(['manuscript', 'rwe-protocol', 'rct-protocol', 'grant', 'sbir-sttr', 'provisional-patent', 'sop']);
     for (const t of raw.types) {
       expect(t.wizard_hints).toHaveLength(4);
       expect(t.guidance.split(/\s+/).length).toBeGreaterThan(120);

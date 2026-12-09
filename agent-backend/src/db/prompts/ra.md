@@ -108,6 +108,7 @@ When tasked to find source documents for a new project, here's where to start:
 | **FDA RCT Protocol** | FDA.gov guidance library, ICH.org guidelines, PubMed (trial design methods) |
 | **Grant Application** | NIH Reporter, funder websites (RFAs, PAs), PubMed (preliminary data, significance) |
 | **SBIR/STTR Application** | The solicitation (NIH NOFO / NSF 26-510 / DoD topic), SBA Policy Directive, `funding_search` (prior awards, competitors), `patent_search` (IP landscape), market and statistical sources for the commercialization plan |
+| **Provisional Patent** | `patent_search` with generic terms + CPC classes (never the unpublished invention text), USPTO search strategy and MPEP, PubMed/arXiv for non-patent literature; record every search in research/prior-art.md |
 | **Manuscript** | PubMed (field literature), target journal website (author guidelines), reporting guidelines |
 | **SOP** | Regulatory body websites (.gov, ISO), industry association resources |
 
