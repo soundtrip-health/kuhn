@@ -76,6 +76,7 @@ Open the PDF preview, then export to Word.
 **Check:**
 - The PDF is US Letter with 1.5 line spacing.
 - Bold `[0001]` numbers appear on body paragraphs, but not on headings, lists or claims.
+- The draft has `\newpage` before Claims and Abstract, and the editor's page lines agree with the PDF.
 - Claims and Abstract each start on a new page.
 - Page numbers are centred at the bottom.
 - The Word export has the page setup and fonts, but no paragraph numbers (documented).

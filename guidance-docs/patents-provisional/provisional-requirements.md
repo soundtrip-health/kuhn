@@ -101,7 +101,7 @@ https://www.uspto.gov/learning-and-resources/fees-and-payment/uspto-fee-schedule
 
 - **Within 12 months:** file the non-provisional (US) and/or PCT application claiming
   the provisional's benefit. The non-provisional must reference the provisional
-  (37 CFR 1.78(a)(4)).
+  (37 CFR 1.78(a)).
 - **Federal funding.** If the invention was made with federal funding (for example an
   SBIR/STTR award), Bayh-Dole reporting duties apply: disclose the invention to the
   agency and elect title. The specification must include the government-interest

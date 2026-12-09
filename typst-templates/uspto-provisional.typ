@@ -3,7 +3,7 @@
 // provisional (35 USC 111(b)). It meets every "must" of 37 CFR 1.52, which
 // MPEP 608.01(a) recommends provisionals follow too.
 //
-//   paper      US letter (A4 also allowed: front matter `papersize: a4`)
+//   paper      US letter (37 CFR 1.52 also allows A4)
 //   margins    2.5 cm on every side. The rule's minimums are top 2.0,
 //              left 2.5, right 2.0 and bottom 2.0 cm.
 //   font       Times New Roman 12 pt, a nonscript face (Liberation Serif is
@@ -11,11 +11,15 @@
 //   spacing    1.5 lines (1.52(b)(2)(i): "1 1/2 or double spaced")
 //   pages      numbered consecutively, centred below the text (1.52(b)(5))
 //   paragraphs numbered [0001], [0002]… in bold, as 1.52(b)(6) recommends;
-//              headings, lists, tables and equations are not numbered
+//              headings, lists, tables, quotes and figures are not numbered
 //   claims     a heading named "Claims" (or "What is claimed is") starts a
 //              new page and stops paragraph numbering (1.52(b)(3))
 //   abstract   a heading named "Abstract" (or "Abstract of the Disclosure")
-//              starts a new page and stops paragraph numbering (1.52(b)(4))
+//              starts a new page and stops paragraph numbering (1.52(b)(4));
+//              any later top-level heading turns numbering back on. Put
+//              \newpage before Claims/Abstract in the markdown anyway: the
+//              break here is weak (no blank page), and the explicit one keeps
+//              Kuhn's page map — editor page lines, page_limits — exact.
 //
 // Drawings are separate sheets under 37 CFR 1.84, with their own margins. Do
 // not render figures into the specification; prepare and file them as
@@ -34,8 +38,24 @@
 // Paragraph numbering: on for the specification, off from the claims onward.
 #let kuhn-para = counter("kuhn-uspto-para")
 #let kuhn-para-on = state("kuhn-uspto-para-on", true)
+// >0 inside a list, table, quote or figure: their paragraphs (a loose list
+// item renders as paragraphs) are not numbered.
+#let kuhn-para-nest = state("kuhn-uspto-para-nest", 0)
+#let kuhn-unnumbered(it) = {
+  kuhn-para-nest.update(n => n + 1)
+  it
+  kuhn-para-nest.update(n => n - 1)
+}
+
+// "[0001]": four digits, zero-padded (37 CFR 1.52(b)(6)); wider past 9999.
+// (numbering("0001", n) would treat "000" as a literal prefix: [00061].)
+#let kuhn-para-label(n) = {
+  let digits = str(n)
+  "0" * calc.max(0, 4 - digits.len()) + digits
+}
 
 #let kuhn-unnumbered-section(title) = {
+  if type(title) != str { return false }
   let t = lower(title).trim().trim(":", at: end).trim(".", at: end).trim()
   t in (
     "claims", "what is claimed is", "what is claimed", "we claim", "i claim",
@@ -91,22 +111,33 @@
   show raw: set text(font: codefont) if codefont != none
 
   show par: it => context {
-    if not kuhn-para-on.get() { it } else {
+    if not kuhn-para-on.get() or kuhn-para-nest.get() > 0 { it } else {
       kuhn-para.step()
       block(width: 100%, spacing: 1.15em * linestretch, {
-        place(top + left, context text(weight: "bold")[\[#numbering("0001", kuhn-para.get().first())\]])
+        place(top + left, context text(weight: "bold")[\[#kuhn-para-label(kuhn-para.get().first())\]])
         it
       })
     }
   }
 
+  show list: kuhn-unnumbered
+  show enum: kuhn-unnumbered
+  show terms: kuhn-unnumbered
+  show table: kuhn-unnumbered
+  show quote: kuhn-unnumbered
+  show figure: kuhn-unnumbered
+
   set heading(numbering: sectionnumbering)
   show heading: set text(size: fontsize, weight: "bold")
   show heading: set block(above: 1.4em, below: 0.8em)
+  // Each top-level heading sets the numbering for its section: off (and a
+  // new page) for Claims and Abstract, on again for any section after them.
   show heading: it => {
     if kuhn-unnumbered-section(content-to-string(it.body)) {
       pagebreak(weak: true)
       kuhn-para-on.update(false)
+    } else if it.level == 1 {
+      kuhn-para-on.update(true)
     }
     upper(it)
   }
